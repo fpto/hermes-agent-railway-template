@@ -1,4 +1,4 @@
-FROM nousresearch/hermes-agent:v0.23.3
+FROM nousresearch/hermes-agent:v1.0.0
 
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
@@ -18,7 +18,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY patches/slack-profile-status.patch /tmp/slack-profile-status.patch
-RUN cd /opt/hermes && git apply /tmp/slack-profile-status.patch && rm /tmp/slack-profile-status.patch
+RUN cd /opt/hermes && git apply -C1 /tmp/slack-profile-status.patch && rm /tmp/slack-profile-status.patch
 
 COPY --chmod=0755 docker-entrypoint.sh /usr/local/bin/hermes-railway-entrypoint
 
