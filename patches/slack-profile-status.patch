@@ -1,0 +1,15 @@
+--- a/gateway/run_adapters.py
++++ b/gateway/run_adapters.py
+@@ -192,5 +192,12 @@
+             record_platform_connect(adapter, platform, is_reconnect=is_reconnect, ok=False, exc=exc)
+             raise
+         record_platform_connect(adapter, platform, is_reconnect=is_reconnect, ok=bool(ok))
++        # Secondary Slack connections have their own dashboard status key.
++        status_key = getattr(adapter, "_runtime_status_platform_key", None)
++        if ok and platform.value == "slack" and status_key and not adapter.send_path_degraded:
++            self._update_platform_runtime_status(
++                status_key, platform_state="connected", error_code=None,
++                error_message=None, needs_attention=False, retrying_since=None,
++            )
+         return ok
+ 
