@@ -1,5 +1,22 @@
 FROM nousresearch/hermes-agent:v0.23.3
 
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        tigervnc-standalone-server \
+        xfce4-panel \
+        xfwm4 \
+        xfdesktop4 \
+        xfce4-settings \
+        xfce4-terminal \
+        dbus-x11 \
+        x11-xserver-utils \
+        x11-utils \
+        x11-xkb-utils \
+        xauth \
+        fonts-dejavu-core \
+    && command -v Xtigervnc xfce4-panel xfwm4 xfdesktop xfsettingsd \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY --chmod=0755 docker-entrypoint.sh /usr/local/bin/hermes-railway-entrypoint
 
 ENV HERMES_HOME=/data/.hermes \
