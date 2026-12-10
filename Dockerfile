@@ -17,6 +17,9 @@ RUN apt-get update \
     && command -v Xtigervnc xfce4-panel xfwm4 xfdesktop xfsettingsd \
     && rm -rf /var/lib/apt/lists/*
 
+COPY patches/slack-profile-status.patch /tmp/slack-profile-status.patch
+RUN cd /opt/hermes && git apply /tmp/slack-profile-status.patch && rm /tmp/slack-profile-status.patch
+
 COPY --chmod=0755 docker-entrypoint.sh /usr/local/bin/hermes-railway-entrypoint
 
 ENV HERMES_HOME=/data/.hermes \
